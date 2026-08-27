@@ -144,6 +144,12 @@ MAC blacklist to `/admin/client`'s, used by the NRD subsystem; entries carry
   [merge behaviour](../protocol/transport-and-dispatch.md#controller-merge-behaviour)).
   `lease`, `client_isolation`, `access_refuse`, `apply_list` and `white_list`
   are app-only.
+- App-only forms are not necessarily reachable through a web-authenticated
+  session. An X55 V1.30 running 1.8.4 returns `error_code=1` for
+  `/admin/client?form=lease` and HTTP 404 for
+  `/admin/mobile_app/client?form=lease`; use `client_list` as the read-only
+  fallback when only the active clients and their current addresses are
+  needed.
 - `name` is base64-encoded on the wire — decode before display and encode on
   write.
 - `owner_id` links a client to a HomeShield parental-control profile managed via

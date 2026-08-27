@@ -71,3 +71,8 @@ Result (app keys are camelCase):
 
 - The DHCP **reservation** (static-lease) list is *not* here — it lives at
   [`/admin/client?form=addr_reservation`](./clients.md).
+- Controller availability is firmware-dependent. For example, an X55 V1.30
+  running 1.8.4 exposes LAN IPv4 and reservations through the web API but
+  returns HTTP 404 for `/admin/dhcp`. Treat DHCP pool reads as optional and
+  prefer `/admin/client?form=addr_reservation` when only reservations are
+  required.

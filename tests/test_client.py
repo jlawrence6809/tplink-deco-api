@@ -13,12 +13,14 @@ from typing import TYPE_CHECKING
 import pytest
 
 from tplink_deco_api import (
+    AddressReservationTable,
     ApiError,
     AuthenticationError,
     ClientDevice,
     DecoClient,
     Device,
     DeviceMode,
+    IpInfo,
     NetworkTotals,
     Performance,
     WlanConfig,
@@ -302,6 +304,37 @@ def test_get_client_totals() -> None:
     assert isinstance(totals, NetworkTotals)
     assert totals.up_speed == 150
     assert totals.down_speed == 275
+
+
+def test_get_address_reservations() -> None:
+    payload = {
+        "reservation_list_max_count": 200,
+        "reservation_list": [
+            {"mac": "aa-bb-cc-dd-ee-ff", "ip": "192.0.2.10"},
+        ],
+    }
+    client, _ = _logged_in({"addr_reservation": payload})
+    table = client.get_address_reservations()
+    assert isinstance(table, AddressReservationTable)
+    assert table.max_count == 200
+    assert table.reservations[0].mac == "AA:BB:CC:DD:EE:FF"
+    assert table.reservations[0].ip == "192.0.2.10"
+
+
+def test_get_lan_ipv4() -> None:
+    payload = {
+        "lan": {
+            "mac": "aa-bb-cc-dd-ee-ff",
+            "ip": "192.0.2.1",
+            "mask": "255.255.255.0",
+        }
+    }
+    client, _ = _logged_in({"lan_ipv4": payload})
+    lan = client.get_lan_ipv4()
+    assert isinstance(lan, IpInfo)
+    assert lan.mac == "AA:BB:CC:DD:EE:FF"
+    assert lan.ip == "192.0.2.1"
+    assert lan.mask == "255.255.255.0"
 
 
 def test_request_url_includes_stok() -> None:

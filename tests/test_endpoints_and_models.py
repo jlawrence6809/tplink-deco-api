@@ -7,6 +7,7 @@ import json
 import pytest
 
 from tplink_deco_api import (
+    AddressReservationTable,
     ApiError,
     ClientDevice,
     DecoError,
@@ -87,6 +88,22 @@ def test_normalize_mac() -> None:
     assert normalize_mac("aa-bb-cc-dd-ee-ff") == "AA:BB:CC:DD:EE:FF"
     assert normalize_mac("aa:bb:cc:dd:ee:ff") == "AA:BB:CC:DD:EE:FF"
     assert normalize_mac("") == ""
+
+
+def test_address_reservation_table_accepts_empty_object() -> None:
+    table = AddressReservationTable.from_api(
+        {"reservation_list_max_count": "200", "reservation_list": {}}
+    )
+    assert table.max_count == 200
+    assert table.reservations == ()
+
+
+def test_address_reservation_table_accepts_keyed_object() -> None:
+    table = AddressReservationTable.from_api(
+        {"reservation_list": {"first": {"mac": "aa-bb-cc-dd-ee-ff", "ip": "192.0.2.10"}}}
+    )
+    assert len(table.reservations) == 1
+    assert table.reservations[0].mac == "AA:BB:CC:DD:EE:FF"
 
 
 def test_rsa_key_from_hex() -> None:

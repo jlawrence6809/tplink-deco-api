@@ -13,11 +13,13 @@ from .auth.transport import HttpTransport
 from .crypto import generate_aes_pair, md5_session_hash, rsa_encrypt
 from .exceptions import AuthenticationError
 from .models import (
+    AddressReservationTable,
     ClientDevice,
     Device,
     DeviceMode,
     DslStatus,
     InternetStatus,
+    IpInfo,
     LoginResult,
     LogType,
     NetworkTotals,
@@ -187,6 +189,20 @@ class DecoClient:
     def get_client_totals(self, deco_mac: str = "default") -> NetworkTotals:
         """Return aggregated up/down speeds across all clients."""
         return NetworkTotals.from_clients(self.get_client_list(deco_mac))
+
+    def get_address_reservations(self) -> AddressReservationTable:
+        """Return configured DHCP address reservations and the table limit."""
+        result = self.request(
+            "admin/client",
+            "addr_reservation",
+            {"operation": "getlist"},
+        )
+        return AddressReservationTable.from_api(result)
+
+    def get_lan_ipv4(self) -> IpInfo:
+        """Return the gateway's LAN IPv4 address, mask and MAC address."""
+        result = self.request("admin/network", "lan_ipv4", {"operation": "read"})
+        return IpInfo.from_api(get_object(result, "lan"))
 
     def get_internet_status(self) -> InternetStatus:
         """Return WAN connection status including IPv4, IPv6 and physical link state."""

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .address_reservation import AddressReservation, AddressReservationTable
 from .client_device import ClientDevice
 from .device import Device
 from .device_mode import DeviceMode
@@ -26,6 +27,8 @@ from .wlan_config import (
 )
 
 __all__ = [
+    "AddressReservation",
+    "AddressReservationTable",
     "ClientDevice",
     "Device",
     "DeviceMode",

@@ -11,6 +11,8 @@ from .exceptions import (
     TransportError,
 )
 from .models import (
+    AddressReservation,
+    AddressReservationTable,
     ClientDevice,
     Device,
     DeviceMode,
@@ -38,6 +40,8 @@ from .models import (
 )
 
 __all__ = [
+    "AddressReservation",
+    "AddressReservationTable",
     "ApiError",
     "AuthenticationError",
     "ClientDevice",

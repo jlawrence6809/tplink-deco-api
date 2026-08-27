@@ -41,6 +41,8 @@ with DecoClient("192.168.68.1", "admin", "your-password") as deco:
 | `get_performance()` | `Performance` |
 | `get_client_list(deco_mac?)` | `list[ClientDevice]` |
 | `get_client_totals(deco_mac?)` | `NetworkTotals` |
+| `get_address_reservations()` | `AddressReservationTable` |
+| `get_lan_ipv4()` | `IpInfo` |
 | `get_internet_status()` | `InternetStatus` |
 | `get_wan_info(device_mac?)` | `WanInfo` |
 | `get_dsl_status(device_mac?)` | `DslStatus` |
